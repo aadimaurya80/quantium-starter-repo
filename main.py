@@ -1,16 +1,24 @@
-# This is a sample Python script.
+import pandas as pd
+df=pd.read_csv('data/daily_sales_data_0.csv')
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+df1=pd.read_csv('data/daily_sales_data_1.csv')
+df2=pd.read_csv('data/daily_sales_data_2.csv')
+combined_df=pd.concat([df,df1,df2])
+combined_df['Sales']=combined_df['quantity']*combined_df['price']
+
+combined_df=combined_df[combined_df['product']=='pink morsel']
+
+combined_df.to_csv('final_output,index=false')
+
+combined_df.to_csv('master_data_csv')
+combined_df.info()
 
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
 
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+
+
+
+
+
